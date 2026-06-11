@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Tipi Eventos | Experiencias infantiles premium</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --cream:#F7F1EA;
+      --beige:#E7D8C9;
+      --sand:#D8BEA8;
+      --gold:#B9935A;
+      --rose:#E8CFC8;
+      --text:#4B4038;
+      --muted:#7B6C63;
+      --white:#FFFFFF;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:'Montserrat',sans-serif;
+      color:var(--text);
+      background:var(--cream);
+      line-height:1.6;
+    }
+    header{
+      position:sticky;
+      top:0;
+      z-index:10;
+      background:rgba(247,241,234,.92);
+      backdrop-filter:blur(10px);
+      border-bottom:1px solid rgba(185,147,90,.18);
+    }
+    .nav{
+      max-width:1180px;
+      margin:auto;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:16px 24px;
+    }
+    .logo{
+      font-family:'Playfair Display',serif;
+      font-size:24px;
+      color:var(--gold);
+      letter-spacing:.5px;
+    }
+    .nav a{
+      text-decoration:none;
+      color:var(--text);
+      margin-left:22px;
+      font-size:14px;
+      font-weight:500;
+    }
+    .btn{
+      display:inline-block;
+      background:var(--gold);
+      color:white!important;
+      padding:13px 24px;
+      border-radius:999px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 8px 24px rgba(185,147,90,.25);
+      transition:.2s;
+    }
+    .btn:hover{transform:translateY(-2px)}
+    .btn.secondary{
+      background:transparent;
+      color:var(--gold)!important;
+      border:1px solid var(--gold);
+      box-shadow:none;
+    }
+    .hero{
+      max-width:1180px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:48px;
+      align-items:center;
+      padding:76px 24px 56px;
+    }
+    .eyebrow{
+      text-transform:uppercase;
+      color:var(--gold);
+      letter-spacing:2px;
+      font-size:12px;
+      font-weight:700;
+      margin-bottom:12px;
+    }
+    h1,h2,h3{
+      font-family:'Playfair Display',serif;
+      line-height:1.12;
+      margin:0;
+    }
+    h1{font-size:58px; margin-bottom:22px;}
+    h2{font-size:42px; text-align:center; margin-bottom:16px;}
+    h3{font-size:24px; color:var(--gold); margin-bottom:10px;}
+    .hero p{
+      font-size:19px;
+      color:var(--muted);
+      max-width:600px;
+      margin-bottom:30px;
+    }
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap}
+    .photo-card{
+      position:relative;
+      min-height:520px;
+      border-radius:42px;
+      background:
+        linear-gradient(rgba(255,255,255,.15),rgba(255,255,255,.12)),
+        url('https://images.unsplash.com/photo-1527529482837-4698179dc6ce?q=80&w=1200&auto=format&fit=crop') center/cover;
+      box-shadow:0 30px 70px rgba(75,64,56,.18);
+      overflow:hidden;
+    }
+    .photo-card:before{
+      content:"";
+      position:absolute;
+      inset:22px;
+      border:1px solid rgba(255,255,255,.75);
+      border-radius:32px;
+    }
+    .floating{
+      position:absolute;
+      left:26px;
+      bottom:26px;
+      background:rgba(255,255,255,.92);
+      padding:18px 20px;
+      border-radius:22px;
+      max-width:290px;
+      box-shadow:0 16px 40px rgba(75,64,56,.15);
+    }
+    .floating strong{color:var(--gold)}
+    section{padding:72px 24px}
+    .wrap{max-width:1180px;margin:auto}
+    .intro{
+      background:white;
+      border-radius:38px;
+      padding:48px;
+      box-shadow:0 20px 50px rgba(75,64,56,.08);
+      text-align:center;
+    }
+    .intro p{max-width:780px;margin:0 auto;color:var(--muted);font-size:18px}
+    .services{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+      margin-top:38px;
+    }
+    .service{
+      background:white;
+      border-radius:28px;
+      overflow:hidden;
+      box-shadow:0 16px 45px rgba(75,64,56,.08);
+      border:1px solid rgba(185,147,90,.12);
+    }
+    .service .img{
+      height:190px;
+      background-size:cover;
+      background-position:center;
+    }
+    .service .content{padding:24px}
+    .service p{color:var(--muted);margin:0}
+    .s1{background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop')}
+    .s2{background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=1200&auto=format&fit=crop')}
+    .s3{background-image:url('https://images.unsplash.com/photo-1464349153735-7db50ed83c84?q=80&w=1200&auto=format&fit=crop')}
+    .s4{background-image:url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=1200&auto=format&fit=crop')}
+    .s5{background-image:url('https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=1200&auto=format&fit=crop')}
+    .s6{background-image:url('https://images.unsplash.com/photo-1513151233558-d860c5398176?q=80&w=1200&auto=format&fit=crop')}
+    .benefits{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:42px;
+      align-items:center;
+    }
+    .benefit-box{
+      background:var(--beige);
+      border-radius:38px;
+      padding:44px;
+    }
+    .benefit-box ul{padding-left:20px;color:var(--muted)}
+    .benefit-box li{margin:12px 0}
+    .quote{
+      background:white;
+      border-radius:38px;
+      padding:42px;
+      box-shadow:0 18px 45px rgba(75,64,56,.08);
+    }
+    .quote p{font-size:22px;color:var(--text);font-family:'Playfair Display',serif}
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+      margin-top:34px;
+    }
+    .gallery div{
+      height:210px;
+      border-radius:24px;
+      background-size:cover;
+      background-position:center;
+    }
+    .faq{
+      max-width:850px;
+      margin:34px auto 0;
+    }
+    details{
+      background:white;
+      margin-bottom:14px;
+      border-radius:18px;
+      padding:18px 22px;
+      box-shadow:0 10px 30px rgba(75,64,56,.06);
+    }
+    summary{font-weight:700;cursor:pointer}
+    details p{color:var(--muted)}
+    .cta{
+      text-align:center;
+      background:linear-gradient(135deg,var(--beige),var(--rose));
+      border-radius:42px;
+      padding:58px 26px;
+    }
+    .cta p{color:var(--muted);font-size:18px}
+    footer{
+      text-align:center;
+      padding:34px 20px;
+      color:var(--muted);
+      font-size:14px;
+    }
+    @media(max-width:850px){
+      .hero,.benefits{grid-template-columns:1fr}
+      h1{font-size:42px}
+      h2{font-size:34px}
+      .services{grid-template-columns:1fr}
+      .gallery{grid-template-columns:1fr 1fr}
+      .nav a:not(.btn){display:none}
+      .photo-card{min-height:420px}
+      .intro{padding:34px 22px}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">Mi Tipi Eventos</div>
+      <nav>
+        <a href="#servicios">Servicios</a>
+        <a href="#galeria">Galería</a>
+        <a href="#faq">Preguntas</a>
+        <a class="btn" href="https://wa.me/56900000000">Cotizar</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Chillán y alrededores</div>
+        <h1>Experiencias infantiles premium para celebrar sin estrés</h1>
+        <p>Creamos cumpleaños mágicos con spa, picnics, pijamadas, talleres creativos, Bubble House, castillo inflable blanco y rincón baby.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://wa.me/56900000000">Cotizar por WhatsApp</a>
+          <a class="btn secondary" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="photo-card">
+        <div class="floating">
+          <strong>Montajes bonitos + actividades entretenidas</strong><br>
+          Todo pensado para que la familia disfrute y los niños vivan una experiencia inolvidable.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap intro">
+        <h2>Creamos momentos que los niños recuerdan</h2>
+        <p>En Mi Tipi Eventos diseñamos celebraciones infantiles con estética cuidada, detalles premium y experiencias pensadas para sorprender. Nos encargamos de transformar tu cumpleaños en una celebración especial, bonita y entretenida.</p>
+      </div>
+    </section>
+
+    <section id="servicios">
+      <div class="wrap">
+        <div class="eyebrow" style="text-align:center">Nuestros servicios</div>
+        <h2>Elige la experiencia ideal para tu celebración</h2>
+        <div class="services">
+          <div class="service">
+            <div class="img s1"></div>
+            <div class="content">
+              <h3>Spa para niñas</h3>
+              <p>Peinado, maquillaje, uñas, mascarilla, mini ritual de manos y pedispa para una experiencia delicada y entretenida.</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="img s2"></div>
+            <div class="content">
+              <h3>Picnic con actividades</h3>
+              <p>Montajes infantiles con decoración, mobiliario y talleres como slime, pintura o decoración de accesorios.</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="img s3"></div>
+            <div class="content">
+              <h3>Pijamadas únicas</h3>
+              <p>Carpas tipi decoradas para una celebración mágica, acogedora y diferente.</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="img s4"></div>
+            <div class="content">
+              <h3>Talleres creativos</h3>
+              <p>Actividades entretenidas para que los niños creen, jueguen y se lleven un recuerdo especial.</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="img s5"></div>
+            <div class="content">
+              <h3>Bubble House</h3>
+              <p>Una burbuja inflable ideal para cumpleaños, revelaciones, eventos familiares y activaciones.</p>
+            </div>
+          </div>
+          <div class="service">
+            <div class="img s6"></div>
+            <div class="content">
+              <h3>Castillo y rincón baby</h3>
+              <p>Complementos premium para celebraciones infantiles, cumpleaños familiares y eventos con niños pequeños.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap benefits">
+        <div class="benefit-box">
+          <div class="eyebrow">Por qué elegirnos</div>
+          <h2 style="text-align:left">No solo arrendamos decoración: creamos experiencias</h2>
+          <ul>
+            <li>Montaje completo según el tipo de celebración.</li>
+            <li>Actividades entretenidas y pensadas para niños y niñas.</li>
+            <li>Decoración cuidada, moderna y visualmente bonita.</li>
+            <li>Opciones para cumpleaños, eventos familiares y empresas.</li>
+            <li>Atención en Chillán y comunas cercanas.</li>
+          </ul>
+        </div>
+        <div class="quote">
+          <p>“Queremos que cada familia pueda disfrutar el momento, mientras nosotros nos encargamos de crear una celebración linda, entretenida y memorable.”</p>
+          <strong>Mi Tipi Eventos</strong>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <div class="wrap">
+        <div class="eyebrow" style="text-align:center">Galería</div>
+        <h2>Celebraciones con estética premium</h2>
+        <div class="gallery">
+          <div style="background-image:url('https://images.unsplash.com/photo-1530103862676-de8c9debad1d?q=80&w=900&auto=format&fit=crop')"></div>
+          <div style="background-image:url('https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=900&auto=format&fit=crop')"></div>
+          <div style="background-image:url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?q=80&w=900&auto=format&fit=crop')"></div>
+          <div style="background-image:url('https://images.unsplash.com/photo-1464349153735-7db50ed83c84?q=80&w=900&auto=format&fit=crop')"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="eyebrow" style="text-align:center">Preguntas frecuentes</div>
+        <h2>Antes de cotizar</h2>
+        <div class="faq">
+          <details open>
+            <summary>¿Cuántos niños pueden participar?</summary>
+            <p>Adaptamos cada experiencia según la cantidad de invitados y el servicio elegido.</p>
+          </details>
+          <details>
+            <summary>¿Viajan fuera de Chillán?</summary>
+            <p>Sí, realizamos eventos en Chillán y comunas cercanas. El traslado se evalúa según ubicación.</p>
+          </details>
+          <details>
+            <summary>¿Puedo personalizar la temática?</summary>
+            <p>Sí, cada celebración se puede adaptar según colores, edad, estilo y tipo de evento.</p>
+          </details>
+          <details>
+            <summary>¿La página muestra precios?</summary>
+            <p>Cada evento se cotiza según cantidad de niños, servicio, ubicación y requerimientos especiales.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap cta">
+        <h2>¿Lista para crear una celebración inolvidable?</h2>
+        <p>Escríbenos por WhatsApp y te ayudamos a elegir la mejor experiencia para tu evento.</p>
+        <a class="btn" href="https://wa.me/56900000000">Cotizar por WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>Mi Tipi Eventos</strong><br>
+    Experiencias infantiles premium en Chillán y alrededores · Instagram: @mi_tipi_eventos
+  </footer>
+</body>
+</html>
